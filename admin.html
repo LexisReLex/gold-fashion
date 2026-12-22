@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold Fashion — Beheer</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;padding:20px;max-width:1200px;margin:0 auto}
+h1{color:#D9B66B;font-size:1.5rem;letter-spacing:2px;margin-bottom:4px}
+.sub{color:#666;font-size:.85rem;margin-bottom:30px}
+.login-box{max-width:400px;margin:60px auto;text-align:center}
+.login-box h2{color:#D9B66B;margin-bottom:20px}
+.login-box input{width:100%;padding:12px;background:#111;border:1px solid #333;color:#e0e0e0;border-radius:4px;margin-bottom:12px;font-size:1rem}
+.login-box button{width:100%;padding:12px;background:#D9B66B;color:#0a0a0a;border:none;border-radius:4px;font-weight:700;font-size:1rem;cursor:pointer}
+.login-box button:hover{background:#e8c87a}
+.login-error{color:#ff4444;margin-top:10px;display:none}
+.admin-panel{display:none}
+.toolbar{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.toolbar button{padding:10px 20px;background:#1a1a1a;border:1px solid #333;color:#D9B66B;border-radius:4px;cursor:pointer;font-size:.85rem}
+.toolbar button:hover{background:#222;border-color:#D9B66B}
+.toolbar .save-btn{background:#D9B66B;color:#0a0a0a;border-color:#D9B66B;font-weight:700}
+.toolbar .save-btn:hover{background:#e8c87a}
+.status{color:#4CAF50;font-size:.85rem;margin-bottom:12px;display:none}
+table{width:100%;border-collapse:collapse;margin-bottom:20px}
+th{text-align:left;color:#D9B66B;font-size:.75rem;letter-spacing:1px;padding:8px;border-bottom:1px solid #333;font-weight:600}
+td{padding:6px 8px;border-bottom:1px solid #1a1a1a;font-size:.85rem}
+td input,td select{width:100%;padding:6px 8px;background:#111;border:1px solid #333;color:#e0e0e0;border-radius:3px;font-size:.85rem}
+td input:focus{border-color:#D9B66B;outline:none}
+.section-title{background:#111;padding:12px;margin:20px 0 10px;border-left:3px solid #D9B66B;color:#D9B66B;font-weight:600;font-size:.9rem}
+.save-result{display:none;padding:12px;border-radius:4px;margin-bottom:16px;font-size:.85rem}
+.save-result.success{display:block;background:#1a3a1a;border:1px solid #4CAF50;color:#4CAF50}
+.save-result.error{display:block;background:#3a1a1a;border:1px solid #ff4444;color:#ff4444}
+.spinner{display:none;width:16px;height:16px;border:2px solid #333;border-top-color:#D9B66B;border-radius:50%;animation:spin .6s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){table,thead,tbody,th,td,tr{display:block}td{padding:4px 8px}td input{margin-bottom:4px}}
+</style>
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+  <h2>GOLD FASHION</h2>
+  <p class="sub">Beheerpaneel</p>
+  <input type="password" id="pwInput" placeholder="Wachtwoord" onkeydown="if(event.key==='Enter')checkLogin()">
+  <input type="password" id="tokenInput" placeholder="GitHub token" onkeydown="if(event.key==='Enter')checkLogin()">
+  <button onclick="checkLogin()">Inloggen</button>
+  <p class="login-error" id="loginError">Onjuist wachtwoord of token</p>
+</div>
+
+<div class="admin-panel" id="adminPanel">
+<div class="toolbar">
+  <button onclick="saveAll()" class="save-btn" id="saveBtn">💾 Opslaan</button>
+  <button onclick="addProduct()">+ Product toevoegen</button>
+  <button onclick="preview()">👁 Voorbeeld</button>
+  <button onclick="location.reload()">↻ Vernieuwen</button>
+  <span class="spinner" id="spinner"></span>
+</div>
+<div id="saveResult" class="save-result"></div>
+<div id="statusMsg" class="status"></div>
+<div id="editor"></div>
+</div>
+
+<script>
+const PASSWORD = "gold2026";
+const REPO = "LexisReLex/gold-fashion";
+const BRANCH = "main";
+const FILE_PATH = "index.html";
+
+let TOKEN = "";
+let currentSHA = "";
+let products = [];
+let introText = "";
+
+function checkLogin() {
+  const pw = document.getElementById("pwInput").value;
+  const tk = document.getElementById("tokenInput").value;
+  if (pw === PASSWORD && tk.length > 10) {
+    TOKEN = tk;
+    localStorage.setItem("gf_token", tk);
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("adminPanel").style.display = "block";
+    loadData();
+  } else {
+    document.getElementById("loginError").style.display = "block";
+  }
+}
+
+async function apiCall(method, path, body) {
+  const opts = {
+    method: method,
+    headers: {"Authorization": `token ${TOKEN}`, "Accept": "application/vnd.github.v3+json"}
+  };
+  if (body) { opts.headers["Content-Type"] = "application/json"; opts.body = body; }
+  const resp = await fetch(`https://api.github.com/repos/${REPO}${path}`, opts);
+  return await resp.json();
+}
+
+async function loadData() {
+  showStatus("Laden...");
+  try {
+    const data = await apiCall("GET", `/contents/${FILE_PATH}`);
+    currentSHA = data.sha;
+    const html = decodeURIComponent(escape(atob(data.content.replace(/-/g,'+').replace(/_/g,'/'))));
+    parseProducts(html);
+    renderEditor();
+    showStatus("Geladen — " + products.length + " producten");
+  } catch(e) {
+    showStatus("Fout: " + e.message, true);
+  }
+}
+
+function parseProducts(html) {
+  products = [];
+  const im = html.match(/<p>([^<]+)<\/p>/);
+  introText = im ? im[1] : "";
+  const sections = html.match(/<div class="brand-header"><h2>([^<]+)<\/h2><\/div>\s*<div class="product-grid">(.*?)<\/div>\s*<\/div>/gs);
+  if (!sections) return;
+  for (const s of sections) {
+    const bm = s.match(/<h2>([^<]+)<\/h2>/);
+    const brand = bm ? bm[1] : "";
+    const cards = s.match(/<div class="product-card">(.*?)<\/div>\s*<\/a>\s*<\/div>/gs);
+    if (!cards) continue;
+    for (const c of cards) {
+      const nm = c.match(/product-name">([^<]+)<\/div>/);
+      const sm = c.match(/product-sku">([^<]+)<\/div>/);
+      const pm = c.match(/&euro;(\d+)/);
+      const bm2 = c.match(/badge">([^<]+)<\/div>/);
+      const lm = c.match(/href="([^"]+)"/);
+      products.push({
+        brand: brand,
+        name: nm ? nm[1] : "",
+        sku: sm ? sm[1] : "",
+        price: pm ? parseInt(pm[1]) : 0,
+        badge: bm2 ? bm2[1] : "",
+        link: lm && lm[1] !== "https://yolo66.x.yupoo.com" ? lm[1] : ""
+      });
+    }
+  }
+}
+
+function esc(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function renderEditor() {
+  let h = `<div class="section-title">Introductietekst</div>
+  <input id="introInput" value="${esc(introText)}" style="width:100%;padding:10px;background:#111;border:1px solid #333;color:#e0e0e0;border-radius:4px;margin-bottom:20px;font-size:.9rem">`;
+  let cb = "";
+  for (let i = 0; i < products.length; i++) {
+    const p = products[i];
+    if (p.brand !== cb) {
+      cb = p.brand;
+      h += `<div class="section-title">${esc(p.brand)}</div><table><tr>
+        <th style="width:30%">Naam</th><th style="width:20%">SKU</th>
+        <th style="width:10%">Prijs</th><th style="width:15%">Badge</th><th style="width:20%">Link</th><th style="width:5%"></th>
+      </tr>`;
+    }
+    h += `<tr>
+      <td><input id="n${i}" value="${esc(p.name)}"></td>
+      <td><input id="s${i}" value="${esc(p.sku)}"></td>
+      <td><input id="p${i}" value="${p.price}" style="width:70px"></td>
+      <td><input id="b${i}" value="${esc(p.badge)}"></td>
+      <td><input id="l${i}" value="${esc(p.link)}" placeholder="yupoo link"></td>
+      <td><button onclick="removeProduct(${i})" style="background:none;border:none;color:#ff4444;cursor:pointer">x</button></td>
+    </tr>`;
+  }
+  h += `</table>`;
+  document.getElementById("editor").innerHTML = h;
+}
+
+function addProduct() {
+  const last = products.length > 0 ? products[products.length-1].brand : "Nieuw";
+  products.push({brand:last, name:"Nieuw product", sku:"SKU", price:0, badge:"", link:""});
+  renderEditor();
+  showStatus("Product toegevoegd");
+}
+
+function removeProduct(i) {
+  if (confirm('Verwijder "'+products[i].name+'"?')) {
+    products.splice(i,1);
+    renderEditor();
+    showStatus("Verwijderd");
+  }
+}
+
+async function saveAll() {
+  document.getElementById("spinner").style.display = "block";
+  document.getElementById("saveBtn").disabled = true;
+  const newIntro = document.getElementById("introInput").value;
+  for (let i = 0; i < products.length; i++) {
+    products[i].name = document.getElementById("n"+i).value;
+    products[i].sku = document.getElementById("s"+i).value;
+    products[i].price = parseInt(document.getElementById("p"+i).value)||0;
+    products[i].badge = document.getElementById("b"+i).value;
+    products[i].link = document.getElementById("l"+i).value;
+  }
+  let html = '<!DOCTYPE html>\n<html lang="nl">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1.0">\n<title>Gold Fashion — Premium Catalogus</title>\n<style>\n*{margin:0;padding:0;box-sizing:border-box}\nbody{background:#0a0a0a;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}\nheader{text-align:center;padding:60px 20px 40px;position:relative;overflow:hidden}\nheader::before{content:\'\';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#D9B66B,transparent);animation:shimmer 3s ease-in-out infinite}\n@keyframes shimmer{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}\n.logo{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;letter-spacing:6px;color:#D9B66B;text-shadow:0 0 40px rgba(217,182,107,.15);animation:fadeSlide .8s ease-out}\n.subtitle{font-size:clamp(.7rem,1.5vw,.9rem);letter-spacing:4px;color:#D9B66B;opacity:.7;margin-top:8px;animation:fadeSlide .8s .15s ease-out both}\n.tag{display:inline-block;margin-top:12px;padding:6px 16px;border:1px solid rgba(217,182,107,.2);border-radius:20px;font-size:.75rem;color:#D9B66B;letter-spacing:2px;animation:fadeSlide .8s .3s ease-out both}\n@keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}\n.intro{text-align:center;padding:0 20px 50px;max-width:700px;margin:0 auto}\n.intro p{color:#999;font-size:clamp(.9rem,1.5vw,1.05rem);line-height:1.8;animation:fadeSlide .8s .4s ease-out both}\n.cat-btn{background:transparent;border:1px solid rgba(217,182,107,.3);color:#D9B66B;padding:12px 28px;font-size:.9rem;letter-spacing:2px;cursor:pointer;border-radius:4px;transition:all .3s;font-weight:600;margin:0 6px}\n.cat-btn:hover,.cat-btn.active{background:rgba(217,182,107,.12);border-color:#D9B66B}\n.brand-section{display:none;padding:0 20px 80px;max-width:1200px;margin:0 auto}\n.brand-section.active{display:block}\n.brand-header h2{font-size:clamp(1.5rem,3vw,2rem);color:#D9B66B;font-weight:700;letter-spacing:2px;border-bottom:1px solid rgba(217,182,107,.15);padding-bottom:16px;margin:40px 0 20px}\n.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}\n.product-card{background:#111;border:1px solid rgba(217,182,107,.08);border-radius:8px;overflow:hidden;transition:all .4s;position:relative}\n.product-card:hover{border-color:rgba(217,182,107,.35);transform:translateY(-4px)}\n.product-card a{text-decoration:none;color:inherit;display:block}\n.product-img{width:100%;aspect-ratio:1;background:#181818;overflow:hidden;display:flex;align-items:center;justify-content:center}\n.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}\n.product-card:hover .product-img img{transform:scale(1.05)}\n.product-info{padding:16px}\n.product-name{font-size:.9rem;color:#ccc;font-weight:500}\n.product-sku{font-size:.75rem;color:#555;margin:4px 0 8px}\n.product-price{font-size:1.1rem;color:#D9B66B;font-weight:700}\n.badge{position:absolute;top:10px;right:10px;background:rgba(217,182,107,.15);color:#D9B66B;font-size:.65rem;padding:3px 8px;border-radius:3px;border:1px solid rgba(217,182,107,.2)}\n.p-bg{background:#181818;width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#D9B66B;font-size:1.2rem;font-weight:700}\n.contact-bar{text-align:center;padding:50px 20px;border-top:1px solid rgba(217,182,107,.1)}\n.contact-bar h3{color:#D9B66B;font-size:1.2rem;letter-spacing:2px;margin-bottom:12px}\n.contact-bar p{color:#888;font-size:.9rem}\n.contact-bar .cta-btn{display:inline-block;margin:20px;padding:14px 40px;background:#D9B66B;color:#0a0a0a;text-decoration:none;font-weight:700;letter-spacing:2px;border-radius:4px;font-size:.9rem}\n.contact-bar .cta-btn:hover{background:#e8c87a}\nfooter{text-align:center;padding:30px 20px;color:#444;font-size:.75rem}\n.agency-badge{text-align:center;padding:10px;color:#555;font-size:.7rem;letter-spacing:1px}\n@media(max-width:600px){.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-info{padding:10px}.product-name{font-size:.8rem}.product-price{font-size:.95rem}}\n</style>\n</head>\n<body>\n<header>\n<div class="logo">GOLD FASHION</div>\n<div class="subtitle">QUALITY BRANDS | CLOTHES | SHOES | ACCESSORIES</div>\n<div class="tag">Premium Sneaker Collectie 2026</div>\n</header>\n<div class="intro">\n<p>'+esc(newIntro)+'</p>\n<p style="margin-top:20px">\n<button class="cat-btn active" onclick="showCategory(\'schoenen\')">SCHOENEN</button>\n<button class="cat-btn" onclick="showCategory(\'kleding\')">KLEDING</button>\n<button class="cat-btn" onclick="showCategory(\'accessoires\')">ACCESSOIRES</button>\n</p>\n</div>\n\n<div id="cat-schoenen" class="brand-section active">\n';
+  let cb = "";
+  for (let i = 0; i < products.length; i++) {
+    const p = products[i];
+    if (p.brand !== cb) {
+      if (cb) html += "</div>\n";
+      cb = p.brand;
+      html += '<div class="brand-header"><h2>'+esc(p.brand)+'</h2></div>\n<div class="product-grid">\n';
+    }
+    const link = p.link || "https://yolo66.x.yupoo.com";
+    const badge = p.badge ? '<div class="badge">'+esc(p.badge)+'</div>' : "";
+    const isPlaceholder = !p.sku.match(/^[A-Z0-9]/) || p.sku.includes("Batch") || ["Classic","Leer","Clog","Knit","High-top","Toe Post","Black","White","Runner","Chunky"].includes(p.sku);
+    const img = isPlaceholder
+      ? '<div class="p-bg">'+esc(p.brand).toUpperCase().slice(0,8)+'</div>'
+      : '<img src="https://raw.githubusercontent.com/LexisReLex/gold-fashion/main/fotos/'+esc(p.sku.toLowerCase().replace(/\s/g,""))+'.jpg" alt="'+esc(p.name)+'" loading="lazy" style="width:100%;height:100%;object-fit:cover">';
+    html += '<div class="product-card"><a href="'+esc(link)+'" target="_blank"><div class="product-img">'+img+'</div><div class="product-info"><div class="product-name">'+esc(p.name)+'</div><div class="product-sku">'+esc(p.sku)+'</div><div class="product-price">&euro;'+p.price+'</div></div>'+badge+'</a></div>\n';
+  }
+  html += '</div>\n</div>\n';
+  html += '<div id="cat-kleding" class="brand-section">\n<p style="text-align:center;color:#666;padding:60px 0;font-size:1.1rem">Kledingcollectie binnenkort beschikbaar</p>\n</div>\n\n<div id="cat-accessoires" class="brand-section">\n<p style="text-align:center;color:#666;padding:60px 0;font-size:1.1rem">Accessoires binnenkort beschikbaar</p>\n</div>\n\n<div class="contact-bar">\n<h3>BESTELLEN?</h3>\n<p>Neem contact op met Cheyenne.<br>Vermeld productnummer (SKU) en maat.</p>\n<a href="https://yolo66.x.yupoo.com/" target="_blank" class="cta-btn">BEKIJK ALLE PRODUCTEN</a>\n</div>\n\n<div class="agency-badge">Samengesteld voor Gold Fashion</div>\n\n<footer><p>Gold Fashion &copy; 2026 &mdash; Nederland</p></footer>\n\n<script>\nfunction showCategory(c){\n  var s=document.querySelectorAll(\'.brand-section\');\n  for(var i=0;i<s.length;i++)s[i].classList.remove(\'active\');\n  var b=document.querySelectorAll(\'.cat-btn\');\n  for(var i=0;i<b.length;i++)b[i].classList.remove(\'active\');\n  document.getElementById(\'cat-\'+c).classList.add(\'active\');\n  for(var i=0;i<b.length;i++){\n    if(b[i].getAttribute(\'onclick\').includes(\'"'+c+'"\')||b[i].getAttribute(\'onclick\').includes(\'"'+c+'"\'))b[i].classList.add(\'active\');\n  }\n}\n</script>\n</body>\n</html>';
+  
+  try {
+    const enc = btoa(unescape(encodeURIComponent(html)));
+    const data = await apiCall("PUT", "/contents/"+FILE_PATH, JSON.stringify({message:"Admin update", content:enc, sha:currentSHA, branch:BRANCH}));
+    if (data.content && data.content.sha) {
+      currentSHA = data.content.sha;
+      document.getElementById("saveResult").className = "save-result success";
+      document.getElementById("saveResult").textContent = "Opgeslagen! Catalogus is live.";
+    } else {
+      document.getElementById("saveResult").className = "save-result error";
+      document.getElementById("saveResult").textContent = "Fout: " + JSON.stringify(data);
+    }
+  } catch(e) {
+    document.getElementById("saveResult").className = "save-result error";
+    document.getElementById("saveResult").textContent = "Fout: " + e.message;
+  }
+  document.getElementById("spinner").style.display = "none";
+  document.getElementById("saveBtn").disabled = false;
+}
+
+function showStatus(msg, err) {
+  const el = document.getElementById("statusMsg");
+  el.textContent = msg;
+  el.style.display = "block";
+  el.style.color = err ? "#ff4444" : "#4CAF50";
+  if (!err) setTimeout(() => el.style.display = "none", 3000);
+}
+
+function preview() { window.open("https://lexisrelex.github.io/gold-fashion/", "_blank"); }
+
+// Check for saved token
+const saved = localStorage.getItem("gf_token");
+if (saved) { document.getElementById("tokenInput").value = saved; }
+</script>
+</body>
+</html>
