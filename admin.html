@@ -203,7 +203,7 @@ async function saveAll() {
       cb = p.brand;
       html += '<div class="brand-header"><h2>'+esc(p.brand)+'</h2></div>\n<div class="product-grid">\n';
     }
-    const link = p.link || "https://yolo66.x.yupoo.com";
+    const link = p.link || "";
     const badge = p.badge ? '<div class="badge">'+esc(p.badge)+'</div>' : "";
     const isPlaceholder = !p.sku.match(/^[A-Z0-9]/) || p.sku.includes("Batch") || ["Classic","Leer","Clog","Knit","High-top","Toe Post","Black","White","Runner","Chunky"].includes(p.sku);
     const img = isPlaceholder
