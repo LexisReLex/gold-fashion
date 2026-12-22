@@ -1,147 +1,101 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gold Fashion — Catalogus</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0a0a;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
-header{text-align:center;padding:60px 20px 40px;position:relative;overflow:hidden}
-header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#D9B66B,transparent);animation:shimmer 3s ease-in-out infinite}
-@keyframes shimmer{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
-.logo{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;letter-spacing:6px;color:#D9B66B;text-shadow:0 0 40px rgba(217,182,107,.15);animation:fadeSlide .8s ease-out}
-.subtitle{font-size:clamp(.7rem,1.5vw,.9rem);letter-spacing:4px;color:#D9B66B;opacity:.7;margin-top:8px;animation:fadeSlide .8s .15s ease-out both}
-.country{font-size:clamp(.65rem,1.2vw,.8rem);letter-spacing:3px;color:#666;margin-top:4px;animation:fadeSlide .8s .3s ease-out both}
-@keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.intro{text-align:center;padding:0 20px 50px;max-width:700px;margin:0 auto}
-.intro p{color:#999;font-size:clamp(.9rem,1.5vw,1.05rem);line-height:1.8;animation:fadeSlide .8s .4s ease-out both}
-.categories-nav{display:flex;justify-content:center;gap:12px;padding:0 20px 50px;flex-wrap:wrap}
-.cat-btn{background:transparent;border:1px solid rgba(217,182,107,.3);color:#D9B66B;padding:12px 28px;font-size:.9rem;letter-spacing:2px;cursor:pointer;border-radius:4px;transition:all .3s;font-weight:600}
-.cat-btn:hover,.cat-btn.active{background:rgba(217,182,107,.12);border-color:#D9B66B;box-shadow:0 0 20px rgba(217,182,107,.08)}
-.brand-section{display:none;padding:0 20px 80px;max-width:1200px;margin:0 auto}
-.brand-section.active{display:block}
-.brand-header{display:flex;align-items:center;gap:16px;margin-bottom:40px;padding-bottom:16px;border-bottom:1px solid rgba(217,182,107,.15)}
-.brand-header h2{font-size:clamp(1.5rem,3vw,2rem);color:#D9B66B;font-weight:700;letter-spacing:2px}
-.brand-header .count{color:#666;font-size:.85rem}
-.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
-.product-card{background:#111;border:1px solid rgba(217,182,107,.08);border-radius:8px;overflow:hidden;transition:all .4s;animation:fadeSlide .6s ease-out both;cursor:pointer;position:relative}
-.product-card:hover{border-color:rgba(217,182,107,.35);transform:translateY(-4px);box-shadow:0 12px 40px rgba(217,182,107,.06)}
-.product-card a{text-decoration:none;color:inherit;display:block}
-.product-img{width:100%;aspect-ratio:1;background:#181818;overflow:hidden}
-.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.product-card:hover .product-img img{transform:scale(1.05)}
-.product-info{padding:16px}
-.product-name{font-size:.9rem;color:#ccc;font-weight:500;line-height:1.3;margin-bottom:4px}
-.product-sku{font-size:.75rem;color:#555;margin-bottom:8px}
-.product-price{font-size:1.1rem;color:#D9B66B;font-weight:700}
-.product-price .eur{font-size:.75rem;font-weight:400;color:#888}
-.badge{position:absolute;top:10px;right:10px;background:rgba(217,182,107,.15);color:#D9B66B;font-size:.65rem;padding:3px 8px;border-radius:3px;letter-spacing:1px;border:1px solid rgba(217,182,107,.2)}
-.contact-bar{text-align:center;padding:50px 20px;border-top:1px solid rgba(217,182,107,.1);margin-top:40px}
-.contact-bar h3{color:#D9B66B;font-size:1.2rem;letter-spacing:2px;margin-bottom:12px}
-.contact-bar p{color:#888;font-size:.9rem;line-height:1.7}
-.contact-bar .cta-btn{display:inline-block;margin-top:20px;padding:14px 40px;background:#D9B66B;color:#0a0a0a;text-decoration:none;font-weight:700;letter-spacing:2px;border-radius:4px;font-size:.9rem;transition:all .3s}
-.contact-bar .cta-btn:hover{background:#e8c87a;box-shadow:0 0 30px rgba(217,182,107,.2)}
-footer{text-align:center;padding:30px 20px;color:#444;font-size:.75rem}
-footer a{color:#666;text-decoration:none}
-footer a:hover{color:#D9B66B}
-@media(max-width:600px){header{padding:40px 16px 30px}.categories-nav{gap:8px}.cat-btn{padding:10px 18px;font-size:.8rem}.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-info{padding:10px}.product-name{font-size:.8rem}.product-price{font-size:.95rem}.brand-section{padding:0 12px 60px}}
-.product-card:nth-child(1){animation-delay:0s}
-.product-card:nth-child(2){animation-delay:.05s}
-.product-card:nth-child(3){animation-delay:.1s}
-.product-card:nth-child(4){animation-delay:.15s}
-.product-card:nth-child(5){animation-delay:.2s}
-.product-card:nth-child(6){animation-delay:.25s}
-.product-card:nth-child(7){animation-delay:.3s}
-</style>
-</head>
-<body>
-<header><div class="logo">GOLD FASHION</div><div class="subtitle">QUALITY BRANDS | CLOTHES | SHOES | ACCESSORIES</div><div class="country">NEDERLAND</div></header>
-<div class="intro"><p>Ontdek onze collectie premium schoenen van 's werelds beste merken.<br>Elke bestelling wordt voor je gecontroleerd en geleverd vanuit Nederland.</p></div>
-<div class="categories-nav">
-<button class="cat-btn active" onclick="showCategory('schoenen')">SCHENEN</button>
-<button class="cat-btn" onclick="showCategory('kleding')">KLEDING</button>
-<button class="cat-btn" onclick="showCategory('accessoires')">ACCESSOIRES</button>
-</div>
-
-<div id="cat-schoenen" class="brand-section active">
-
-<div class="brand-header"><h2>On Cloud</h2><span class="count">Zwitsers hardlopen</span></div>
-<div class="product-grid">
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="On Cloudmonster" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ON</div>'"></div><div class="product-info"><div class="product-name">Cloudmonster</div><div class="product-sku">3MG10054859</div><div class="product-price">&euro;29 <span class="eur">(~215Y)</span></div></div><div class="badge">Populair</div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="On Cloud 5" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ON</div>'"></div><div class="product-info"><div class="product-name">Cloud 5</div><div class="product-sku">3MF30655309</div><div class="product-price">&euro;25 <span class="eur">(~185Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="On Cloudmonster Hyper" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ON</div>'"></div><div class="product-info"><div class="product-name">Cloudmonster Hyper</div><div class="product-sku">3MG10054859</div><div class="product-price">&euro;32 <span class="eur">(~240Y)</span></div></div></a></div>
-</div>
-
-<div class="brand-header" style="margin-top:50px"><h2>Nike</h2><span class="count">370+ modellen beschikbaar</span></div>
-<div class="product-grid">
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267634361?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="Nike Air Max 90" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NIKE</div>'"></div><div class="product-info"><div class="product-name">Air Max 90</div><div class="product-sku">CD6864-101</div><div class="product-price">&euro;18 <span class="eur">(~130Y)</span></div></div><div class="badge">Populair</div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267633330?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="Nike Air Max Plus TN" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NIKE</div>'"></div><div class="product-info"><div class="product-name">Air Max Plus TN</div><div class="product-sku">FN6949-400</div><div class="product-price">&euro;18 <span class="eur">(~130Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267630964?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="Nike Shox TL" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NIKE</div>'"></div><div class="product-info"><div class="product-name">Shox TL</div><div class="product-sku">BV1388-001</div><div class="product-price">&euro;22 <span class="eur">(~160Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267633144?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="Nike Air Force 1" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NIKE</div>'"></div><div class="product-info"><div class="product-name">Air Force 1</div><div class="product-sku">HQ2037-100</div><div class="product-price">&euro;16 <span class="eur">(~120Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267634316?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="Nike Air Max 90" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NIKE</div>'"></div><div class="product-info"><div class="product-name">Air Max 90</div><div class="product-sku">CZ7918-600</div><div class="product-price">&euro;18 <span class="eur">(~130Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267633290?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/983cab0823/medium.jpg" alt="Nike Air Max Plus TN" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NIKE</div>'"></div><div class="product-info"><div class="product-name">Air Max Plus TN</div><div class="product-sku">IB7671-700</div><div class="product-price">&euro;18 <span class="eur">(~130Y)</span></div></div></a></div>
-</div>
-
-<div class="brand-header" style="margin-top:50px"><h2>Saucony</h2><span class="count">20+ modellen beschikbaar</span></div>
-<div class="product-grid">
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267620862?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/4343a70b2b/medium.jpg" alt="Saucony OMNI 9" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>SAUCONY</div>'"></div><div class="product-info"><div class="product-name">OMNI 9</div><div class="product-sku">S7073957</div><div class="product-price">&euro;21 <span class="eur">(~150Y)</span></div></div><div class="badge">Populair</div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267620862?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/4343a70b2b/medium.jpg" alt="Saucony OMNI 9" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>SAUCONY</div>'"></div><div class="product-info"><div class="product-name">OMNI 9</div><div class="product-sku">S101245-1093</div><div class="product-price">&euro;21 <span class="eur">(~150Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267620862?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/4343a70b2b/medium.jpg" alt="Saucony OMNI 9" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>SAUCONY</div>'"></div><div class="product-info"><div class="product-name">OMNI 9</div><div class="product-sku">S102059-1001</div><div class="product-price">&euro;22 <span class="eur">(~160Y)</span></div></div></a></div>
-</div>
-
-<div class="brand-header" style="margin-top:50px"><h2>Adidas</h2><span class="count">240+ modellen beschikbaar</span></div>
-<div class="product-grid">
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266969520?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/260d48164d/medium.png" alt="Adidas Ultraboost 5X" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ADIDAS</div>'"></div><div class="product-info"><div class="product-name">Ultraboost 5X</div><div class="product-sku">RS Batch</div><div class="product-price">&euro;18 <span class="eur">(~130Y)</span></div></div><div class="badge">Populair</div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968392?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/98158362bc/medium.png" alt="Adidas Superstar" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ADIDAS</div>'"></div><div class="product-info"><div class="product-name">Superstar</div><div class="product-sku">LN2753</div><div class="product-price">&euro;16 <span class="eur">(~120Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/260d48164d/medium.png" alt="Adidas Samba OG" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ADIDAS</div>'"></div><div class="product-info"><div class="product-name">Samba OG</div><div class="product-sku">Classic</div><div class="product-price">&euro;20 <span class="eur">(~145Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266969520?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/260d48164d/medium.png" alt="Adidas Ultraboost Light" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ADIDAS</div>'"></div><div class="product-info"><div class="product-name">Ultraboost Light</div><div class="product-sku">KZ9621</div><div class="product-price">&euro;18 <span class="eur">(~130Y)</span></div></div></a></div>
-</div>
-
-<div class="brand-header" style="margin-top:50px"><h2>New Balance</h2><span class="count">180+ modellen beschikbaar</span></div>
-<div class="product-grid">
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266636200?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/40c85457c4/medium.png" alt="New Balance 9060" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NEW BALANCE</div>'"></div><div class="product-info"><div class="product-name">NB 9060</div><div class="product-sku">TOP/AY/M Batch</div><div class="product-price">&euro;24 <span class="eur">(~175Y)</span></div></div><div class="badge">Populair</div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266636191?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/40c85457c4/medium.png" alt="New Balance 1906" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NEW BALANCE</div>'"></div><div class="product-info"><div class="product-name">NB 1906</div><div class="product-sku">Protection Pack</div><div class="product-price">&euro;24 <span class="eur">(~175Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266635948?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/40c85457c4/medium.png" alt="New Balance 574" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NEW BALANCE</div>'"></div><div class="product-info"><div class="product-name">NB 574</div><div class="product-sku">Classic</div><div class="product-price">&euro;18 <span class="eur">(~130Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266635948?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/40c85457c4/medium.png" alt="New Balance 990v6" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>NEW BALANCE</div>'"></div><div class="product-info"><div class="product-name">NB 990v6</div><div class="product-sku">Made in USA</div><div class="product-price">&euro;27 <span class="eur">(~200Y)</span></div></div></a></div>
-</div>
-
-<div class="brand-header" style="margin-top:50px"><h2>Asics</h2><span class="count">100+ modellen beschikbaar</span></div>
-<div class="product-grid">
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968765?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/403f2d5010/medium.png" alt="Asics Gel-Kayano 14" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ASICS</div>'"></div><div class="product-info"><div class="product-name">Gel-Kayano 14</div><div class="product-sku">1201B020-100</div><div class="product-price">&euro;27 <span class="eur">(~200Y)</span></div></div><div class="badge">Populair</div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968765?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/403f2d5010/medium.png" alt="Asics Gel-NYC" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ASICS</div>'"></div><div class="product-info"><div class="product-name">Gel-NYC</div><div class="product-sku">M Batch</div><div class="product-price">&euro;24 <span class="eur">(~175Y)</span></div></div></a></div>
-<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968765?uid=1" target="_blank" rel="noopener"><div class="product-img"><img src="https://photo.yupoo.com/yolo66/403f2d5010/medium.png" alt="Asics Gel-1130" loading="lazy" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,#1a1a1a,#0a0a0a)';this.parentElement.innerHTML+='<div style=color:#D9B66B;font-size:1rem;text-align:center;padding:40%>ASICS</div>'"></div><div class="product-info"><div class="product-name">Gel-1130</div><div class="product-sku">1201B020-100</div><div class="product-price">&euro;20 <span class="eur">(~145Y)</span></div></div></a></div>
-</div>
-</div>
-
-<div id="cat-kleding" class="brand-section">
-<p style="text-align:center;color:#666;padding:60px 0;font-size:1.1rem">Kledingcollectie via aparte catalogus<br><span style="color:#D9B66B;font-size:.9rem">yolo55.x.yupoo.com</span><br><br><span style="font-size:.85rem">Neem contact op voor het complete kledingassortiment</span></p>
-</div>
-
-<div id="cat-accessoires" class="brand-section">
-<p style="text-align:center;color:#666;padding:60px 0;font-size:1.1rem">Accessoires binnenkort beschikbaar<br><br><span style="font-size:.85rem">Vraag naar petten, tassen en meer</span></p>
-</div>
-
-<div class="contact-bar">
-<h3>BESTELLEN OF VRAGEN?</h3>
-<p>Neem contact op met Cheyenne via WhatsApp of e-mail.<br>Vermeld het productnummer (SKU) en je maat.</p>
-<a href="https://yolo66.x.yupoo.com/" target="_blank" rel="noopener" class="cta-btn">BEKIJK ALLE PRODUCTEN</a>
-</div>
-
-<footer><p>Gold Fashion &copy; 2026 &mdash; Nederland<br><a href="https://yolo66.x.yupoo.com/" target="_blank" rel="noopener">Productbron: yolo66.x.yupoo.com</a></p></footer>
-
-<script>
-function showCategory(cat){
-  document.querySelectorAll('.brand-section').forEach(function(s){s.classList.remove('active')});
-  document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active')});
-  document.getElementById('cat-'+cat).classList.add('active');
-  var btns = document.querySelectorAll('.cat-btn');
-  for(var i=0;i<btns.length;i++){
-    if(btns[i].getAttribute('onclick').includes("'"+cat+"'")||btns[i].getAttribute('onclick').includes('"'+cat+'"')){
-      btns[i].classList.add('active');
-    }
-  }
-}
-</script>
-</body>
-</html>
+1|<!DOCTYPE html>
+2|<html lang="nl">
+3|<head>
+4|<meta charset="UTF-8">
+5|<meta name="viewport" content="width=device-width, initial-scale=1.0">
+6|<title>Gold Fashion — Catalogus</title>
+7|<style>
+8|*{margin:0;padding:0;box-sizing:border-box}
+9|body{background:#0a0a0a;color:#e0e0e0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+10|header{text-align:center;padding:60px 20px 40px;position:relative;overflow:hidden}
+11|header::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#D9B66B,transparent);animation:shimmer 3s ease-in-out infinite}
+12|@keyframes shimmer{0%{opacity:.3}50%{opacity:1}100%{opacity:.3}}
+13|.logo{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;letter-spacing:6px;color:#D9B66B;text-shadow:0 0 40px rgba(217,182,107,.15);animation:fadeSlide .8s ease-out}
+14|.subtitle{font-size:clamp(.7rem,1.5vw,.9rem);letter-spacing:4px;color:#D9B66B;opacity:.7;margin-top:8px;animation:fadeSlide .8s .15s ease-out both}
+15|.country{font-size:clamp(.65rem,1.2vw,.8rem);letter-spacing:3px;color:#666;margin-top:4px;animation:fadeSlide .8s .3s ease-out both}
+16|@keyframes fadeSlide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+17|.intro{text-align:center;padding:0 20px 50px;max-width:700px;margin:0 auto}
+18|.intro p{color:#999;font-size:clamp(.9rem,1.5vw,1.05rem);line-height:1.8;animation:fadeSlide .8s .4s ease-out both}
+19|.cat-btn{background:transparent;border:1px solid rgba(217,182,107,.3);color:#D9B66B;padding:12px 28px;font-size:.9rem;letter-spacing:2px;cursor:pointer;border-radius:4px;transition:all .3s;font-weight:600;margin:0 6px}
+20|.cat-btn:hover,.cat-btn.active{background:rgba(217,182,107,.12);border-color:#D9B66B}
+21|.brand-section{display:none;padding:0 20px 80px;max-width:1200px;margin:0 auto}
+22|.brand-section.active{display:block}
+23|.brand-header h2{font-size:clamp(1.5rem,3vw,2rem);color:#D9B66B;font-weight:700;letter-spacing:2px;border-bottom:1px solid rgba(217,182,107,.15);padding-bottom:16px;margin:40px 0}
+24|.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+25|.product-card{background:#111;border:1px solid rgba(217,182,107,.08);border-radius:8px;overflow:hidden;transition:all .4s;position:relative}
+26|.product-card:hover{border-color:rgba(217,182,107,.35);transform:translateY(-4px)}
+27|.product-card a{text-decoration:none;color:inherit;display:block}
+28|.product-img{width:100%;aspect-ratio:1;background:#181818;overflow:hidden}
+29|.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+30|.product-card:hover .product-img img{transform:scale(1.05)}
+31|.product-info{padding:16px}
+32|.product-name{font-size:.9rem;color:#ccc;font-weight:500}
+33|.product-sku{font-size:.75rem;color:#555;margin:4px 0 8px}
+34|.product-price{font-size:1.1rem;color:#D9B66B;font-weight:700}
+35|.product-price .eur{font-size:.75rem;font-weight:400;color:#888}
+36|.badge{position:absolute;top:10px;right:10px;background:rgba(217,182,107,.15);color:#D9B66B;font-size:.65rem;padding:3px 8px;border-radius:3px;border:1px solid rgba(217,182,107,.2)}
+37|.contact-bar{text-align:center;padding:50px 20px;border-top:1px solid rgba(217,182,107,.1)}
+38|.contact-bar h3{color:#D9B66B;font-size:1.2rem;letter-spacing:2px;margin-bottom:12px}
+39|.contact-bar p{color:#888;font-size:.9rem}
+40|.contact-bar .cta-btn{display:inline-block;margin:20px;padding:14px 40px;background:#D9B66B;color:#0a0a0a;text-decoration:none;font-weight:700;letter-spacing:2px;border-radius:4px;font-size:.9rem}
+41|.contact-bar .cta-btn:hover{background:#e8c87a}
+42|footer{text-align:center;padding:30px 20px;color:#444;font-size:.75rem}
+43|footer a{color:#666;text-decoration:none}
+44|@media(max-width:600px){.product-grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-info{padding:10px}.product-name{font-size:.8rem}.product-price{font-size:.95rem}}
+45|</style>
+46|</head>
+47|<body>
+48|<header><div class="logo">GOLD FASHION</div><div class="subtitle">QUALITY BRANDS | CLOTHES | SHOES | ACCESSORIES</div><div class="country">NEDERLAND</div></header>
+49|<div class="intro"><p>Ontdek onze collectie premium schoenen van 's werelds beste merken.</p><p style="margin-top:20px"><button class="cat-btn active" onclick="showCategory('schoenen')">SCHENEN</button><button class="cat-btn" onclick="showCategory('kleding')">KLEDING</button><button class="cat-btn" onclick="showCategory('accessoires')">ACCESSOIRES</button></p></div>
+50|<div id="cat-schoenen" class="brand-section active">
+51|<div class="brand-header"><h2>On Cloud</h2></div>
+52|<div class="product-grid">
+53|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank"><div class="product-img"><img src="https://cdn.uc.assets.prezly.com/08faa24b-1483-471d-8b2a-353f5b5a1d4f/-/preview/500x500/-/format/auto/" alt="Cloudmonster" loading="lazy"></div><div class="product-info"><div class="product-name">Cloudmonster</div><div class="product-sku">3MG10054859</div><div class="product-price">&euro;29</div></div><div class="badge">Populair</div></a></div>
+54|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank"><div class="product-img"><img src="https://cdn.uc.assets.prezly.com/08faa24b-1483-471d-8b2a-353f5b5a1d4f/-/preview/500x500/-/format/auto/" alt="Cloud 5" loading="lazy"></div><div class="product-info"><div class="product-name">Cloud 5</div><div class="product-sku">3MF30655309</div><div class="product-price">&euro;25</div></div></a></div>
+55|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank"><div class="product-img"><img src="https://cdn.uc.assets.prezly.com/08faa24b-1483-471d-8b2a-353f5b5a1d4f/-/preview/500x500/-/format/auto/" alt="Cloudmonster Hyper" loading="lazy"></div><div class="product-info"><div class="product-name">Cloudmonster Hyper</div><div class="product-sku">3MG10054859</div><div class="product-price">&euro;32</div></div></a></div>
+56|</div>
+57|<div class="brand-header"><h2>Nike</h2></div>
+58|<div class="product-grid">
+59|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267634361?uid=1" target="_blank"><div class="product-img"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/air-max-90-ltr-big-kids-shoes-1wzwJM.png" alt="Nike Air Max 90" loading="lazy"></div><div class="product-info"><div class="product-name">Air Max 90</div><div class="product-sku">CD6864-101</div><div class="product-price">&euro;18</div></div><div class="badge">Populair</div></a></div>
+60|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267633330?uid=1" target="_blank"><div class="product-img"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/air-max-90-ltr-big-kids-shoes-1wzwJM.png" alt="Nike Air Max Plus TN" loading="lazy"></div><div class="product-info"><div class="product-name">Air Max Plus TN</div><div class="product-sku">FN6949-400</div><div class="product-price">&euro;18</div></div></a></div>
+61|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267630964?uid=1" target="_blank"><div class="product-img"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/air-max-90-ltr-big-kids-shoes-1wzwJM.png" alt="Nike Shox TL" loading="lazy"></div><div class="product-info"><div class="product-name">Shox TL</div><div class="product-sku">BV1388-001</div><div class="product-price">&euro;22</div></div></a></div>
+62|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267633144?uid=1" target="_blank"><div class="product-img"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/air-max-90-ltr-big-kids-shoes-1wzwJM.png" alt="Nike Air Force 1" loading="lazy"></div><div class="product-info"><div class="product-name">Air Force 1</div><div class="product-sku">HQ2037-100</div><div class="product-price">&euro;16</div></div></a></div>
+63|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267634316?uid=1" target="_blank"><div class="product-img"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/air-max-90-ltr-big-kids-shoes-1wzwJM.png" alt="Nike Air Max 90" loading="lazy"></div><div class="product-info"><div class="product-name">Air Max 90</div><div class="product-sku">CZ7918-600</div><div class="product-price">&euro;18</div></div></a></div>
+64|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267633290?uid=1" target="_blank"><div class="product-img"><img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/air-max-90-ltr-big-kids-shoes-1wzwJM.png" alt="Nike Air Max Plus TN" loading="lazy"></div><div class="product-info"><div class="product-name">Air Max Plus TN</div><div class="product-sku">IB7671-700</div><div class="product-price">&euro;18</div></div></a></div>
+65|</div>
+66|<div class="brand-header"><h2>Saucony</h2></div>
+67|<div class="product-grid">
+68|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267620862?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">SAUCONY</div></div><div class="product-info"><div class="product-name">OMNI 9</div><div class="product-sku">S7073957</div><div class="product-price">&euro;21</div></div><div class="badge">Populair</div></a></div>
+69|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267620862?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">SAUCONY</div></div><div class="product-info"><div class="product-name">OMNI 9</div><div class="product-sku">S101245-1093</div><div class="product-price">&euro;21</div></div></a></div>
+70|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267620862?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">SAUCONY</div></div><div class="product-info"><div class="product-name">OMNI 9</div><div class="product-sku">S102059-1001</div><div class="product-price">&euro;22</div></div></a></div>
+71|</div>
+72|<div class="brand-header"><h2>Adidas</h2></div>
+73|<div class="product-grid">
+74|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266969520?uid=1" target="_blank"><div class="product-img"><img src="https://assets.adidas.com/images/w_500,f_auto,q_auto/38c39287ba1c448fb330d0a7cf9abcd7_9366/Ultraboost_5X_Shoes_White_JH7245_01_standard_hover.jpg" alt="Adidas Ultraboost 5X" loading="lazy"></div><div class="product-info"><div class="product-name">Ultraboost 5X</div><div class="product-sku">RS Batch</div><div class="product-price">&euro;18</div></div><div class="badge">Populair</div></a></div>
+75|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968392?uid=1" target="_blank"><div class="product-img"><img src="https://assets.adidas.com/images/w_500,f_auto,q_auto/38c39287ba1c448fb330d0a7cf9abcd7_9366/Ultraboost_5X_Shoes_White_JH7245_01_standard_hover.jpg" alt="Adidas Superstar" loading="lazy"></div><div class="product-info"><div class="product-name">Superstar</div><div class="product-sku">LN2753</div><div class="product-price">&euro;16</div></div></a></div>
+76|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/267628498?uid=1" target="_blank"><div class="product-img"><img src="https://assets.adidas.com/images/w_500,f_auto,q_auto/38c39287ba1c448fb330d0a7cf9abcd7_9366/Ultraboost_5X_Shoes_White_JH7245_01_standard_hover.jpg" alt="Adidas Samba OG" loading="lazy"></div><div class="product-info"><div class="product-name">Samba OG</div><div class="product-sku">Classic</div><div class="product-price">&euro;20</div></div></a></div>
+77|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266969520?uid=1" target="_blank"><div class="product-img"><img src="https://assets.adidas.com/images/w_500,f_auto,q_auto/38c39287ba1c448fb330d0a7cf9abcd7_9366/Ultraboost_5X_Shoes_White_JH7245_01_standard_hover.jpg" alt="Adidas Ultraboost Light" loading="lazy"></div><div class="product-info"><div class="product-name">Ultraboost Light</div><div class="product-sku">KZ9621</div><div class="product-price">&euro;18</div></div></a></div>
+78|</div>
+79|<div class="brand-header"><h2>New Balance</h2></div>
+80|<div class="product-grid">
+81|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266636200?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">NEW BALANCE</div></div><div class="product-info"><div class="product-name">NB 9060</div><div class="product-sku">TOP/AY/M Batch</div><div class="product-price">&euro;24</div></div><div class="badge">Populair</div></a></div>
+82|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266636191?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">NEW BALANCE</div></div><div class="product-info"><div class="product-name">NB 1906</div><div class="product-sku">Protection Pack</div><div class="product-price">&euro;24</div></div></a></div>
+83|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266635948?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">NEW BALANCE</div></div><div class="product-info"><div class="product-name">NB 574</div><div class="product-sku">Classic</div><div class="product-price">&euro;18</div></div></a></div>
+84|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266635948?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">NEW BALANCE</div></div><div class="product-info"><div class="product-name">NB 990v6</div><div class="product-sku">Made in USA</div><div class="product-price">&euro;27</div></div></a></div>
+85|</div>
+86|<div class="brand-header"><h2>Asics</h2></div>
+87|<div class="product-grid">
+88|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968765?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">ASICS</div></div><div class="product-info"><div class="product-name">Gel-Kayano 14</div><div class="product-sku">1201B020-100</div><div class="product-price">&euro;27</div></div><div class="badge">Populair</div></a></div>
+89|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968765?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">ASICS</div></div><div class="product-info"><div class="product-name">Gel-NYC</div><div class="product-sku">M Batch</div><div class="product-price">&euro;24</div></div></a></div>
+90|<div class="product-card"><a href="https://yolo66.x.yupoo.com/albums/266968765?uid=1" target="_blank"><div class="product-img"><div style="color:#D9B66B;font-size:1.2rem;text-align:center;padding:40%">ASICS</div></div><div class="product-info"><div class="product-name">Gel-1130</div><div class="product-sku">1201B020-100</div><div class="product-price">&euro;20</div></div></a></div>
+91|</div>
+92|</div>
+93|<div id="cat-kleding" class="brand-section"><p style="text-align:center;color:#666;padding:60px 0;font-size:1.1rem">Kledingcollectie via yolo55.x.yupoo.com</p></div>
+94|<div id="cat-accessoires" class="brand-section"><p style="text-align:center;color:#666;padding:60px 0;font-size:1.1rem">Accessoires binnenkort beschikbaar</p></div>
+95|<div class="contact-bar"><h3>BESTELLEN?</h3><p>Neem contact op met Cheyenne.<br>Vermeld productnummer (SKU) en maat.</p><a href="https://yolo66.x.yupoo.com/" target="_blank" class="cta-btn">BEKIJK ALLE PRODUCTEN</a></div>
+96|<footer><p>Gold Fashion &copy; 2026 &mdash; Nederland</p></footer>
+97|<script>
+98|function showCategory(c){var s=document.querySelectorAll('.brand-section');for(var i=0;i<s.length;i++)s[i].classList.remove('active');var b=document.querySelectorAll('.cat-btn');for(var i=0;i<b.length;i++)b[i].classList.remove('active');document.getElementById('cat-'+c).classList.add('active');for(var i=0;i<b.length;i++){if(b[i].getAttribute('onclick').includes("'"+c+"'")||b[i].getAttribute('onclick').includes('"'+c+'"'))b[i].classList.add('active');}}
+99|</script>
+100|</body>
+101|</html>
